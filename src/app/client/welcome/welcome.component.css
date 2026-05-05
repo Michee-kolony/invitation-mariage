@@ -1,0 +1,57 @@
+#invitationCard {
+  width: 800px;
+  max-width: 100%;
+}
+
+/* Texture */
+.texture-bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0.2;
+  pointer-events: none;
+
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(200,168,130,0.4) 1px, transparent 1px),
+    radial-gradient(circle at 80% 70%, rgba(139,105,20,0.3) 1px, transparent 1px);
+
+  background-size: 40px 40px;
+}
+
+/* Lumières */
+.light-effect-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 300px;
+  height: 300px;
+  background: rgba(200,168,130,0.2);
+  filter: blur(100px);
+  border-radius: 50%;
+}
+
+.light-effect-bottom {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 300px;
+  height: 300px;
+  background: rgba(139,105,20,0.2);
+  filter: blur(100px);
+  border-radius: 50%;
+}
+
+/* Papier */
+.paper-texture {
+  background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png');
+}
+
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
