@@ -1,0 +1,91 @@
+@switch (variant) {
+  @case ('corner') {
+    <svg data-variant="corner" viewBox="0 0 220 220" class="w-full h-full overflow-visible" focusable="false">
+      <g fill="none" stroke="#c9a96e" stroke-width="1" stroke-linecap="round">
+        <path d="M6 28 C50 18 110 13 212 23" />
+        <path d="M28 6 C18 50 13 110 23 212" />
+        <path d="M14 14 C40 30 54 44 66 66" opacity=".6" />
+        <path d="M120 16 C128 8 138 6 146 8" opacity=".7" />
+        <path d="M16 120 C8 128 6 138 8 146" opacity=".7" />
+      </g>
+      @for (l of cornerLeaves; track $index) {
+        <g [attr.transform]="leafTransform(l)">
+          <path d="M0 0 C5 -5.5 14 -6 20 0 C14 6 5 5.5 0 0Z" [attr.fill]="l.tone" opacity=".9" />
+          <path d="M1 0 L17 0" stroke="#fff" stroke-width=".4" opacity=".5" />
+        </g>
+      }
+      @for (b of cornerBuds; track $index) {
+        <g [attr.transform]="roseTransform(b)">
+          <ellipse cx="0" cy="-1" rx="7" ry="9" fill="#ecc6bf" />
+          <path d="M-4 3 C-2 -4 2 -4 4 3" fill="none" stroke="#cf9890" stroke-width=".8" />
+        </g>
+      }
+      @for (r of cornerRoses; track $index) {
+        <g [attr.transform]="roseTransform(r)">
+          @for (p of petals; track p) {
+            <ellipse cx="0" cy="-4.6" rx="5.6" ry="6.2" fill="#f3dad4" stroke="#e2b6ae" stroke-width=".35"
+                     [attr.transform]="'rotate(' + p + ')'" />
+          }
+          <circle r="5" fill="#e9c0b8" />
+          <path d="M0 0 m-2.6 0 a2.6 2.6 0 1 1 2.6 2.6 a1.6 1.6 0 1 1 -1.6 -1.6"
+                fill="none" stroke="#c48a82" stroke-width=".6" />
+        </g>
+      }
+      <g fill="#c9a96e">
+        <circle cx="132" cy="8" r="1.6" /><circle cx="146" cy="8" r="1.2" />
+        <circle cx="8" cy="132" r="1.6" /><circle cx="8" cy="146" r="1.2" />
+        <circle cx="52" cy="36" r="1.3" /><circle cx="36" cy="52" r="1.3" />
+      </g>
+    </svg>
+  }
+
+  @case ('wreath') {
+    <svg data-variant="wreath" viewBox="0 0 200 200" class="w-full h-full overflow-visible" focusable="false">
+      <circle cx="100" cy="100" r="78" fill="none" stroke="#c9a96e" stroke-width=".8" />
+      <circle cx="100" cy="100" r="70" fill="none" stroke="#c9a96e" stroke-width=".4" opacity=".6" />
+      @for (l of wreathLeaves; track $index) {
+        <g [attr.transform]="leafTransform(l)">
+          <path d="M0 0 C5 -5.5 14 -6 20 0 C14 6 5 5.5 0 0Z" [attr.fill]="l.tone" opacity=".85" />
+        </g>
+      }
+      @for (r of wreathRoses; track $index) {
+        <g [attr.transform]="roseTransform(r)">
+          @for (p of petals; track p) {
+            <ellipse cx="0" cy="-4.6" rx="5.6" ry="6.2" fill="#f3dad4" stroke="#e2b6ae" stroke-width=".35"
+                     [attr.transform]="'rotate(' + p + ')'" />
+          }
+          <circle r="5" fill="#e9c0b8" />
+          <path d="M0 0 m-2.6 0 a2.6 2.6 0 1 1 2.6 2.6 a1.6 1.6 0 1 1 -1.6 -1.6"
+                fill="none" stroke="#c48a82" stroke-width=".6" />
+        </g>
+      }
+    </svg>
+  }
+
+  @default {
+    <svg data-variant="divider" viewBox="0 0 240 40" class="w-full h-full overflow-visible" focusable="false">
+      <g stroke="#c9a96e" stroke-width=".8" fill="none" stroke-linecap="round">
+        <path d="M8 20 H96" /><path d="M144 20 H232" />
+        <path d="M60 20 C70 12 80 12 90 20" opacity=".6" />
+        <path d="M150 20 C160 28 170 28 180 20" opacity=".6" />
+      </g>
+      <g fill="#c9a96e">
+        <path d="M4 20 l4 -3 l4 3 l-4 3Z" /><path d="M228 20 l4 -3 l4 3 l-4 3Z" />
+      </g>
+      @for (l of dividerLeaves; track $index) {
+        <g [attr.transform]="leafTransform(l)">
+          <path d="M0 0 C5 -5.5 14 -6 20 0 C14 6 5 5.5 0 0Z" [attr.fill]="l.tone" opacity=".9" />
+        </g>
+      }
+      <g transform="translate(120 20) scale(.95)">
+        @for (p of petals; track p) {
+          <ellipse cx="0" cy="-4.6" rx="5.6" ry="6.2" fill="#f3dad4" stroke="#e2b6ae" stroke-width=".35"
+                   [attr.transform]="'rotate(' + p + ')'" />
+        }
+        <circle r="5" fill="#e9c0b8" />
+        <path d="M0 0 m-2.6 0 a2.6 2.6 0 1 1 2.6 2.6 a1.6 1.6 0 1 1 -1.6 -1.6"
+              fill="none" stroke="#c48a82" stroke-width=".6" />
+      </g>
+    </svg>
+  }
+}

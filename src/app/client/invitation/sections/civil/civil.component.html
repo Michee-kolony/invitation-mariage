@@ -1,0 +1,92 @@
+<section id="mariage-civil" class="section" aria-labelledby="civil-title">
+  <div class="section-inner">
+    <!-- En-tête -->
+    <div class="text-center" appReveal>
+      <span class="mx-auto mb-5 grid h-14 w-14 place-items-center rounded-full border border-gold/40 bg-cream text-gold-dark">
+        <i class="fa-solid fa-landmark" aria-hidden="true"></i>
+      </span>
+      <p class="eyebrow">Première célébration</p>
+      <h2 id="civil-title" class="section-title mt-3">Le mariage civil</h2>
+      <app-floral variant="divider" class="mx-auto mt-6 h-7 w-52" />
+    </div>
+
+    <!-- Texte + photo -->
+    <div class="mt-12 grid items-center gap-10 md:grid-cols-[1fr_1.15fr]">
+      <figure class="arch-frame mx-auto w-[min(70vw,300px)]" appReveal>
+        <img [src]="c.photos.civil.src" [alt]="c.photos.civil.alt" width="854" height="1280"
+             class="aspect-[3/4] w-full object-cover" loading="lazy" decoding="async" />
+      </figure>
+
+      <div class="text-center md:text-left" appReveal [revealDelay]="120">
+        <p class="lead">
+          Devant la loi et entourés de celles et ceux qui comptent le plus pour nous, nous nous dirons
+          <em>« oui »</em> pour la première fois.
+        </p>
+        <p class="lead mt-4">
+          Nous serions profondément heureux de vous compter parmi nous pour être les témoins
+          de ce premier engagement, celui qui unira officiellement nos deux vies.
+        </p>
+        <p class="mt-6 font-sans text-sm uppercase tracking-[0.2em] text-gold-dark">
+          @if (info.summary) {
+            <i class="fa-regular fa-calendar mr-2" aria-hidden="true"></i>{{ info.summary }}
+          } @else {
+            <span class="normal-case tracking-normal font-serif text-lg italic text-ink-soft">Date et lieu bientôt communiqués</span>
+          }
+        </p>
+      </div>
+    </div>
+
+    <!-- Dress code -->
+    <div class="paper-card paper-card--framed mt-16 overflow-hidden px-6 py-10 text-center sm:px-12" appReveal>
+      <div class="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full opacity-25 blur-2xl"
+           style="background: conic-gradient(#c0392b, #f4c430, #2e9e5b, #2e6fd8, #7d3c98, #d63384, #c0392b)" aria-hidden="true"></div>
+
+      <p class="eyebrow relative">Dress code</p>
+      <h3 class="relative mt-2 font-serif text-[clamp(1.85rem,8.6vw,3.4rem)] font-semibold uppercase tracking-[0.06em] sm:tracking-[0.12em] leading-tight">
+        <span class="bg-clip-text text-transparent"
+              style="background-image: linear-gradient(90deg, #c0392b, #e67e22, #e0b020, #2e9e5b, #17a2a2, #2e6fd8, #7d3c98, #d63384)">Multicolore</span>
+      </h3>
+      <p class="lead relative mx-auto mt-3 max-w-md">
+        Toutes les couleurs sont autorisées&nbsp;! Osez l'éclat, la joie et la couleur pour célébrer ce jour avec nous.
+      </p>
+
+      <!-- Couleurs autorisées -->
+      <div class="relative mt-8">
+        <p class="font-sans text-xs uppercase tracking-[0.22em] text-[#2e7d4f]">
+          <i class="fa-solid fa-circle-check mr-1" aria-hidden="true"></i> Couleurs bienvenues
+        </p>
+        <ul class="mx-auto mt-5 grid max-w-md grid-cols-4 gap-x-3 gap-y-4 sm:grid-cols-6 sm:gap-4" aria-label="Exemples de couleurs autorisées">
+          @for (s of allowed; track s.name) {
+            <li class="flex flex-col items-center gap-1.5">
+              <span class="block aspect-square w-full max-w-[2.75rem] rounded-full ring-2 ring-white shadow-[0_6px_14px_-6px_rgba(0,0,0,0.45)]"
+                    [style.background]="s.hex" [attr.title]="s.name"></span>
+              <span class="font-sans text-[0.58rem] uppercase tracking-wide text-ink-soft">{{ s.name }}</span>
+            </li>
+          }
+        </ul>
+        <p class="mt-4 text-base italic text-ink-soft">… et toutes les autres couleurs de l'arc-en-ciel.</p>
+      </div>
+
+      <!-- Couleurs interdites -->
+      <div class="relative mx-auto mt-10 max-w-md rounded-3xl border border-[#a0463c]/30 bg-[#fbeeec] px-5 py-7">
+        <p class="font-sans text-xs uppercase tracking-[0.22em] text-[#a0463c]">
+          <i class="fa-solid fa-ban mr-1" aria-hidden="true"></i> Strictement interdit
+        </p>
+        <ul class="mt-5 flex justify-center gap-10" aria-label="Couleurs interdites">
+          @for (s of forbidden; track s.name) {
+            <li class="flex flex-col items-center gap-2">
+              <span class="relative block h-16 w-16 overflow-hidden rounded-full border border-ink/15 shadow-inner"
+                    [style.background]="s.hex">
+                <span class="absolute left-1/2 top-1/2 h-[3px] w-[130%] -translate-x-1/2 -translate-y-1/2 -rotate-45 bg-[#b3261e]"></span>
+              </span>
+              <span class="font-sans text-xs font-medium uppercase tracking-[0.18em] text-[#8c2f26]">{{ s.name }}</span>
+            </li>
+          }
+        </ul>
+        <p class="mt-5 text-lg text-ink">
+          Le <strong>blanc</strong> et le <strong>beige</strong> sont <strong>strictement interdits</strong>.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,42 @@
+<header id="accueil" class="section overflow-hidden pt-14 text-center md:pt-20">
+  <app-floral variant="corner" class="absolute -left-2 -top-2 w-36 opacity-80 sm:w-52 animate-sway" />
+  <app-floral variant="corner" class="absolute -right-2 -top-2 w-36 -scale-x-100 opacity-80 sm:w-52" />
+
+  <div class="section-inner">
+    <p class="eyebrow" appReveal>Ensemble, avec une immense joie</p>
+
+    <h2 class="mt-6" appReveal [revealDelay]="100">
+      <span class="script block text-gilded leading-[1.05]" style="font-size: clamp(3.6rem, 17vw, 6.5rem)">
+        {{ c.bride.firstName }}
+      </span>
+      <span class="script block text-blush-dark" style="font-size: clamp(2.2rem, 9vw, 3.5rem)" aria-label="et">&amp;</span>
+      <span class="script block text-gilded leading-[1.05]" style="font-size: clamp(3.6rem, 17vw, 6.5rem)">
+        {{ c.groom.firstName }}
+      </span>
+    </h2>
+
+    <p class="mt-4 font-sans text-xs uppercase tracking-[0.35em] text-ink-soft" appReveal [revealDelay]="200">
+      {{ c.bride.firstName }} {{ c.bride.lastName }} &nbsp;·&nbsp; {{ c.groom.firstName }} {{ c.groom.lastName }}
+    </p>
+
+    <figure class="arch-frame mx-auto mt-10 w-[min(78vw,340px)]" appReveal [revealDelay]="150">
+      <img [src]="c.photos.hero.src" [alt]="c.photos.hero.alt" width="854" height="1280"
+           class="aspect-[3/4] w-full object-cover" fetchpriority="high" decoding="async" />
+    </figure>
+
+    <p class="lead mx-auto mt-10 max-w-md" appReveal>
+      ont la joie de vous convier à la célébration de leur union&nbsp;: le mariage civil
+      et la bénédiction nuptiale.
+    </p>
+
+    <app-floral variant="divider" class="mx-auto my-8 h-8 w-60" appReveal />
+
+    <p class="mx-auto max-w-sm text-xl italic text-ink-soft" appReveal>« {{ c.tagline }} »</p>
+
+    <button type="button" class="mt-12 inline-flex flex-col items-center gap-2 font-sans text-[0.65rem] uppercase tracking-[0.3em] text-gold-dark"
+            (click)="scrollTo('celebrations')">
+      Découvrir
+      <i class="fa-solid fa-chevron-down animate-float-soft text-sm" aria-hidden="true"></i>
+    </button>
+  </div>
+</header>

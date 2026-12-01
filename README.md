@@ -1,27 +1,37 @@
-# Invitation
+# Invitation de mariage — Sffen Binda & Gally Sapa
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.0.7.
+Invitation numérique (Angular 18 + Tailwind), pensée d'abord pour le téléphone.
 
-## Development server
+## Compléter les informations
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+Tout se règle dans **un seul fichier** : `src/app/config/wedding.config.ts`.
 
-## Code scaffolding
+| Champ | Format | Effet tant qu'il est vide |
+|---|---|---|
+| `civil.date` / `blessing.date` | `'AAAA-MM-JJ'` | « Bientôt communiqué » |
+| `civil.time` / `blessing.time` | `'HH:mm'` | « Bientôt communiqué » |
+| `venueName`, `address` | texte | « Bientôt communiqué » |
+| `mapsUrl` | lien Google Maps | pas de bouton « Voir l'itinéraire » |
+| `countdownTarget` | `'AAAA-MM-JJTHH:mm'` (optionnel) | utilise la date/heure du mariage civil, sinon message d'attente |
+| `whatsapp.number` | indicatif + numéro, chiffres uniquement | boutons WhatsApp désactivés |
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## WhatsApp
 
-## Build
+Les boutons utilisent uniquement le lien officiel gratuit **Click to Chat**
+(`https://wa.me/NUMERO?text=...`). Le message est préparé, puis c'est l'invité
+qui appuie sur « Envoyer » dans WhatsApp : rien n'est envoyé automatiquement.
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## Confirmations de présence (RSVP)
 
-## Running unit tests
+Version actuelle : la réponse est préparée dans WhatsApp (aucun serveur, aucun stockage).
+Pour enregistrer les réponses dans une API plus tard, créez une classe qui implémente
+`RsvpGateway` (`src/app/core/rsvp/rsvp.model.ts`) et remplacez
+`WhatsappRsvpGateway` dans `src/app/app.module.ts`. Le formulaire n'a pas à changer.
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## Commandes
 
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+```bash
+npm start          # développement : http://localhost:4200
+npm run build      # production : dist/invitation/browser
+npx ng test        # tests unitaires
+```

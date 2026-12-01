@@ -1,0 +1,41 @@
+<section class="cover" [class.is-opening]="state === 'opening'"
+         role="dialog" aria-modal="true" aria-labelledby="cover-title">
+  <div class="cover__glow" aria-hidden="true"></div>
+
+  <app-floral variant="corner" class="cover__corner cover__corner--tl animate-sway" />
+  <app-floral variant="corner" class="cover__corner cover__corner--tr" />
+  <app-floral variant="corner" class="cover__corner cover__corner--bl" />
+  <app-floral variant="corner" class="cover__corner cover__corner--br" />
+
+  <div class="cover__content">
+    <p class="eyebrow cover__intro">Vous êtes invité(e) au mariage de</p>
+
+    <!-- Enveloppe -->
+    <div class="envelope" aria-hidden="true">
+      <div class="envelope__back"></div>
+      <div class="envelope__card">
+        <span class="script text-gilded text-4xl leading-none">S &amp; G</span>
+        <span class="mt-2 font-sans text-[0.55rem] uppercase tracking-[0.35em] text-gold-dark">Save the date</span>
+      </div>
+      <div class="envelope__pocket"></div>
+      <div class="envelope__flap"></div>
+      <div class="envelope__seal">
+        <span class="script">S&amp;G</span>
+      </div>
+    </div>
+
+    <h1 id="cover-title" class="cover__names">
+      <span class="block">{{ c.bride.firstName }} {{ c.bride.lastName }}</span>
+      <span class="cover__amp script" aria-label="et">&amp;</span>
+      <span class="block">{{ c.groom.firstName }} {{ c.groom.lastName }}</span>
+    </h1>
+
+    <p class="cover__tagline">« {{ c.tagline }} »</p>
+
+    <button #openBtn type="button" class="btn-gold cover__btn" (click)="open()"
+            [disabled]="state !== 'closed'">
+      <i class="fa-regular fa-envelope-open" aria-hidden="true"></i>
+      Ouvrir mon invitation
+    </button>
+  </div>
+</section>

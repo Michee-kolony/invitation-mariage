@@ -1,0 +1,62 @@
+<section id="details" class="section" aria-labelledby="details-title">
+  <div class="section-inner max-w-4xl">
+    <div class="text-center" appReveal>
+      <p class="eyebrow">Informations pratiques</p>
+      <h2 id="details-title" class="section-title mt-3">Les détails de notre journée</h2>
+      <app-floral variant="divider" class="mx-auto mt-6 h-7 w-52" />
+    </div>
+
+    <div class="mt-12 grid gap-6 md:grid-cols-2">
+      @for (card of cards; track card.title; let i = $index) {
+        <article class="paper-card paper-card--framed px-7 py-9 sm:px-9" appReveal [revealDelay]="i * 120">
+          <header class="flex items-center gap-4">
+            <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-gradient-to-br from-champagne to-blush-light text-gold-dark">
+              <i class="fa-solid {{ card.icon }}" aria-hidden="true"></i>
+            </span>
+            <div>
+              <p class="eyebrow !tracking-[0.25em]">{{ i === 0 ? 'Première' : 'Deuxième' }} célébration</p>
+              <h3 class="text-2xl font-medium text-ink">{{ card.title }}</h3>
+            </div>
+          </header>
+
+          <dl class="mt-7 space-y-5">
+            <div class="flex gap-4">
+              <dt class="w-6 shrink-0 pt-1 text-center text-gold"><i class="fa-regular fa-calendar" aria-hidden="true"></i><span class="sr-only">Date</span></dt>
+              <dd>
+                <span class="block font-sans text-[0.65rem] uppercase tracking-[0.2em] text-ink-soft">Date</span>
+                <span class="text-xl" [class.info-pending]="!card.view.date">{{ card.view.date || pending }}</span>
+              </dd>
+            </div>
+            <div class="flex gap-4">
+              <dt class="w-6 shrink-0 pt-1 text-center text-gold"><i class="fa-regular fa-clock" aria-hidden="true"></i><span class="sr-only">Heure</span></dt>
+              <dd>
+                <span class="block font-sans text-[0.65rem] uppercase tracking-[0.2em] text-ink-soft">Heure</span>
+                <span class="text-xl" [class.info-pending]="!card.view.time">{{ card.view.time || pending }}</span>
+              </dd>
+            </div>
+            <div class="flex gap-4">
+              <dt class="w-6 shrink-0 pt-1 text-center text-gold"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span class="sr-only">Lieu</span></dt>
+              <dd>
+                <span class="block font-sans text-[0.65rem] uppercase tracking-[0.2em] text-ink-soft">Lieu</span>
+                @if (card.view.venueName || card.view.address) {
+                  @if (card.view.venueName) { <span class="block text-xl">{{ card.view.venueName }}</span> }
+                  @if (card.view.address) { <span class="block text-lg text-ink-soft">{{ card.view.address }}</span> }
+                } @else {
+                  <span class="text-xl info-pending">{{ pending }}</span>
+                }
+              </dd>
+            </div>
+          </dl>
+
+          @if (card.view.mapsUrl) {
+            <a class="btn-ghost mt-8" [href]="card.view.mapsUrl" target="_blank" rel="noopener noreferrer">
+              <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>
+              Voir l'itinéraire
+              <span class="sr-only">(Google Maps, nouvel onglet)</span>
+            </a>
+          }
+        </article>
+      }
+    </div>
+  </div>
+</section>

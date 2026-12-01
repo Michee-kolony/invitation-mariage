@@ -1,0 +1,30 @@
+<section id="compte-a-rebours" class="relative px-5 pb-6 sm:px-8" aria-labelledby="countdown-title">
+  <div class="paper-card paper-card--framed mx-auto max-w-2xl overflow-hidden px-6 py-10 text-center sm:px-10" appReveal>
+    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgb(233_201_196/0.35),transparent_60%)]" aria-hidden="true"></div>
+
+    <p class="eyebrow relative">Le grand jour approche</p>
+    <h2 id="countdown-title" class="script relative mt-3 text-5xl text-gilded sm:text-6xl">Compte à rebours</h2>
+
+    @if (isPast) {
+      <p class="relative mt-6 text-2xl italic text-ink">Le grand jour est arrivé&nbsp;!</p>
+    } @else {
+      <div class="relative mt-8 grid grid-cols-4 gap-2 sm:gap-4" role="timer" aria-live="off"
+           [attr.aria-label]="target ? 'Temps restant avant le mariage' : 'Date du mariage bientôt communiquée'">
+        @for (u of units; track u.label) {
+          <div class="flex flex-col items-center rounded-2xl border border-gold/25 bg-white/70 px-1 py-4 sm:py-5">
+            <span class="font-serif text-[clamp(1.9rem,9vw,3rem)] font-medium leading-none tabular-nums text-ink">{{ u.value }}</span>
+            <span class="mt-2 font-sans text-[0.58rem] uppercase tracking-[0.2em] text-gold-dark sm:text-[0.65rem]">{{ u.label }}</span>
+          </div>
+        }
+      </div>
+    }
+
+    <p class="relative mt-6 text-lg italic text-ink-soft">
+      @if (target) {
+        Jusqu'au {{ targetLabel | lowercase }}
+      } @else {
+        La date officielle sera dévoilée très bientôt.
+      }
+    </p>
+  </div>
+</section>

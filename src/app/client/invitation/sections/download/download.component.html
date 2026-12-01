@@ -1,0 +1,43 @@
+<section id="telecharger" class="section pt-4" aria-labelledby="download-title">
+  <div class="section-inner max-w-2xl">
+    <div class="paper-card paper-card--framed overflow-hidden px-6 py-10 text-center sm:px-12" appReveal>
+      <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgb(233_201_196/0.3),transparent_60%)]" aria-hidden="true"></div>
+
+      <p class="eyebrow relative">Un souvenir à garder</p>
+      <h2 id="download-title" class="script relative mt-2 text-[clamp(2.6rem,11vw,3.6rem)] leading-tight text-gilded">
+        Votre invitation
+      </h2>
+      <p class="lead relative mx-auto mt-3 max-w-md">
+        Téléchargez votre invitation personnalisée à votre nom, au format PDF.
+      </p>
+
+      <form class="relative mx-auto mt-8 max-w-sm text-left" (ngSubmit)="download()" novalidate>
+        <label for="pdf-name" class="field-label">Votre nom</label>
+        <input id="pdf-name" name="guestName" type="text" class="field-input" autocomplete="name" maxlength="60"
+               placeholder="Prénom et nom" [(ngModel)]="guest.name"
+               [attr.aria-invalid]="submitted && !!nameError" aria-describedby="pdf-name-error" />
+        @if (submitted && nameError) { <p id="pdf-name-error" class="field-error">{{ nameError }}</p> }
+
+        <div class="mt-7 text-center">
+          <button type="submit" class="btn-soft" [disabled]="status === 'working'">
+            <span class="btn-soft__icon">
+              @if (status === 'working') {
+                <i class="fa-solid fa-spinner fa-spin text-sm" aria-hidden="true"></i>
+              } @else {
+                <i class="fa-solid fa-file-arrow-down text-sm" aria-hidden="true"></i>
+              }
+            </span>
+            {{ status === 'working' ? 'Préparation…' : 'Télécharger mon invitation' }}
+          </button>
+
+          <p class="mt-4 min-h-[1.5rem] text-base italic text-ink-soft" aria-live="polite">
+            @switch (status) {
+              @case ('done') { Votre invitation a été téléchargée. }
+              @case ('error') { <span class="text-[#a0463c]">Le téléchargement n'a pas abouti, merci de réessayer.</span> }
+            }
+          </p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

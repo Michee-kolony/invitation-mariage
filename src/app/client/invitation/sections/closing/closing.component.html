@@ -1,0 +1,33 @@
+<section id="conclusion" class="section overflow-hidden bg-gradient-to-b from-ivory to-champagne-light pb-36" aria-labelledby="closing-title">
+  <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+    @for (p of petals; track $index) {
+      <span class="petal" [style.left.%]="p.left" [style.width.px]="p.size" [style.height.px]="p.size * 1.3"
+            [style.animation-delay.s]="p.delay" [style.animation-duration.s]="p.duration"></span>
+    }
+  </div>
+
+  <app-floral variant="corner" class="absolute -bottom-2 -left-2 w-40 -scale-y-100 opacity-80 sm:w-56" />
+  <app-floral variant="corner" class="absolute -bottom-2 -right-2 w-40 -scale-x-100 -scale-y-100 opacity-80 sm:w-56" />
+
+  <div class="section-inner text-center">
+    <figure class="relative mx-auto w-[min(56vw,220px)]" appReveal>
+      <app-floral variant="wreath" class="absolute -inset-[18%]" />
+      <img [src]="c.photos.closing.src" [alt]="c.photos.closing.alt" width="854" height="1280"
+           class="relative aspect-square w-full rounded-full object-cover object-top grayscale-[20%]"
+           loading="lazy" decoding="async" />
+    </figure>
+
+    <h2 id="closing-title" class="sr-only">Mot de la fin</h2>
+    <p class="mx-auto mt-16 max-w-xl text-[clamp(1.35rem,5.2vw,1.75rem)] italic leading-relaxed text-ink" appReveal>
+      Nous avons hâte de partager ces instants précieux avec vous. Votre présence rendra cette journée
+      encore plus spéciale.
+    </p>
+
+    <app-floral variant="divider" class="mx-auto my-10 h-7 w-52" appReveal />
+
+    <p class="eyebrow" appReveal>Avec amour</p>
+    <p class="script mt-2 text-[clamp(3.2rem,15vw,5rem)] leading-tight text-gilded" appReveal [revealDelay]="150">
+      {{ c.bride.firstName }} &amp; {{ c.groom.firstName }}
+    </p>
+  </div>
+</section>

@@ -1,3 +1,242 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-ivory text-ink font-serif antialiased;
+    font-size: 1.125rem;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  body.is-locked {
+    overflow: hidden;
+  }
+
+  ::selection {
+    @apply bg-blush text-ink;
+  }
+
+  :focus-visible {
+    outline: 2px solid theme('colors.gold.DEFAULT');
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* ==========================================================================
+   Composants réutilisables
+   ========================================================================== */
+@layer components {
+  .section {
+    @apply relative px-5 py-20 sm:px-8 md:py-28;
+  }
+
+  .section-inner {
+    @apply relative mx-auto max-w-3xl;
+  }
+
+  .eyebrow {
+    @apply font-sans text-[0.7rem] font-medium uppercase text-gold-dark;
+    letter-spacing: 0.32em;
+  }
+
+  .section-title {
+    @apply font-serif font-medium text-ink;
+    font-size: clamp(2.1rem, 8vw, 3.4rem);
+    line-height: 1.1;
+  }
+
+  .script {
+    @apply font-script font-normal;
+  }
+
+  .lead {
+    @apply text-ink-soft;
+    font-size: clamp(1.15rem, 4.2vw, 1.35rem);
+    line-height: 1.7;
+  }
+
+  /* Texte doré légèrement chatoyant */
+  .text-gilded {
+    background: linear-gradient(100deg, #8a6a3c 0%, #c9a96e 35%, #e7d3a8 50%, #c9a96e 65%, #8a6a3c 100%);
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gilded 7s ease-in-out infinite;
+  }
+
+  .paper-card {
+    @apply relative rounded-[1.75rem] bg-cream;
+    border: 1px solid rgb(184 149 90 / 0.22);
+    box-shadow: 0 24px 60px -32px rgb(120 90 50 / 0.45), 0 2px 6px -2px rgb(120 90 50 / 0.08);
+  }
+
+  /* Double filet doré intérieur, façon carton d'invitation */
+  .paper-card--framed::before {
+    content: '';
+    position: absolute;
+    inset: 10px;
+    border: 1px solid rgb(184 149 90 / 0.25);
+    border-radius: 1.3rem;
+    pointer-events: none;
+  }
+
+  .btn-gold {
+    @apply relative inline-flex items-center justify-center gap-3 rounded-full px-7 py-3.5 font-sans text-xs font-medium uppercase text-white transition sm:px-8 sm:py-4 sm:text-sm;
+    letter-spacing: 0.16em;
+    background: linear-gradient(135deg, #c9a96e 0%, #a7834a 55%, #8a6a3c 100%);
+    box-shadow: 0 12px 30px -12px rgb(138 106 60 / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.35);
+  }
+  .btn-gold:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 36px -14px rgb(138 106 60 / 0.8), inset 0 1px 0 rgb(255 255 255 / 0.35);
+  }
+  .btn-gold:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+
+  /* Bouton pilule raffiné : pastille d'icône + libellé en serif */
+  .btn-soft {
+    @apply inline-flex max-w-full items-center gap-3 rounded-full border border-gold/40 bg-cream py-1.5 pl-1.5 pr-6 font-serif text-[1.08rem] leading-tight text-ink transition;
+    box-shadow: 0 10px 24px -16px rgb(138 106 60 / 0.6);
+  }
+  .btn-soft:hover:not(:disabled) {
+    @apply border-gold bg-white;
+    transform: translateY(-1px);
+  }
+  .btn-soft:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+  .btn-soft__icon {
+    @apply grid h-9 w-9 shrink-0 place-items-center rounded-full text-base text-white;
+    background: linear-gradient(135deg, #c9a96e, #8a6a3c);
+  }
+  .btn-soft__icon--whatsapp {
+    background: linear-gradient(135deg, #34c46a, #1f9e50);
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-full border border-gold/40 px-5 py-2.5 font-sans text-xs font-medium uppercase text-gold-dark transition hover:bg-champagne-light;
+    letter-spacing: 0.16em;
+  }
+
+  .field-label {
+    @apply mb-2 block font-sans text-xs font-medium uppercase text-ink-soft;
+    letter-spacing: 0.18em;
+  }
+
+  .field-input {
+    @apply w-full rounded-2xl border border-gold/30 bg-white/80 px-5 py-4 font-serif text-lg text-ink transition placeholder:text-ink-soft/50;
+  }
+  .field-input:focus {
+    @apply border-gold bg-white outline-none;
+    box-shadow: 0 0 0 4px rgb(201 169 110 / 0.18);
+  }
+
+  .field-error {
+    @apply mt-2 font-sans text-sm text-[#a0463c];
+  }
+
+  /* Carte de choix (radio stylisé) */
+  .choice-card {
+    @apply relative flex cursor-pointer select-none flex-col items-center gap-2 rounded-2xl border border-gold/25 bg-white/70 px-3 py-4 text-center transition;
+  }
+  .choice-card:hover {
+    @apply border-gold/60 bg-white;
+  }
+  .choice-input:focus-visible + .choice-card {
+    outline: 2px solid theme('colors.gold.DEFAULT');
+    outline-offset: 3px;
+  }
+  .choice-input:checked + .choice-card {
+    @apply border-gold bg-champagne-light;
+    box-shadow: 0 10px 24px -14px rgb(138 106 60 / 0.6), inset 0 0 0 1px theme('colors.gold.DEFAULT');
+  }
+
+  .info-pending {
+    @apply italic text-ink-soft/70;
+  }
+
+  /* Cadre photo en arche */
+  .arch-frame {
+    @apply relative overflow-hidden;
+    border-radius: 999px 999px 1.5rem 1.5rem;
+    box-shadow: 0 30px 60px -30px rgb(74 59 50 / 0.55);
+  }
+  .arch-frame::after {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgb(255 255 255 / 0.65);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+}
+
+@layer utilities {
+  .sr-only-input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+  }
+
+  .pb-safe {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+}
+
+/* ==========================================================================
+   Apparition au défilement (directive appReveal)
+   ========================================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ==========================================================================
+   Animations
+   ========================================================================== */
+@keyframes gilded {
+  0%, 100% { background-position: 0% center; }
+  50% { background-position: 100% center; }
+}
+
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50% { transform: rotate(1.5deg); }
+}
+
+.animate-float-soft { animation: float-soft 6s ease-in-out infinite; }
+.animate-sway { animation: sway 9s ease-in-out infinite; transform-origin: top left; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
