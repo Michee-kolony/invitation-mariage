@@ -56,7 +56,9 @@
     "maximumError": "8kb"
   }
 ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "namedChunks": true,
+              "serviceWorker": "ngsw-config.json"
             },
             "development": {
               "optimization": false,

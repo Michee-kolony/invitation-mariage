@@ -22,9 +22,9 @@
           <button type="submit" class="btn-soft" [disabled]="status === 'working'">
             <span class="btn-soft__icon">
               @if (status === 'working') {
-                <i class="fa-solid fa-spinner fa-spin text-sm" aria-hidden="true"></i>
+                <app-icon name="spinner" [spin]="true" class="text-sm" />
               } @else {
-                <i class="fa-solid fa-file-arrow-down text-sm" aria-hidden="true"></i>
+                <app-icon name="file-arrow-down" class="text-sm" />
               }
             </span>
             {{ status === 'working' ? 'Préparation…' : 'Télécharger mon invitation' }}

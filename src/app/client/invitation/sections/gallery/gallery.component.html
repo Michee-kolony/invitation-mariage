@@ -11,9 +11,8 @@
         <li class="shrink-0 snap-center">
           <figure class="overflow-hidden rounded-[1.5rem] border-[6px] border-cream shadow-[0_20px_40px_-24px_rgba(74,59,50,0.6)]"
                   [ngClass]="{ 'md:mt-10': i % 2 === 1 }">
-            <img [src]="p.src" [alt]="p.alt" width="854" height="1280"
-                 class="aspect-[3/4] w-[72vw] max-w-[300px] object-cover transition duration-700 hover:scale-[1.03]"
-                 loading="lazy" decoding="async" />
+            <app-photo [photo]="p" sizes="(min-width: 420px) 300px, 72vw"
+                       imgClass="aspect-[3/4] w-[72vw] max-w-[300px] bg-champagne object-cover transition duration-700 hover:scale-[1.03]" />
           </figure>
         </li>
       }
@@ -21,10 +20,10 @@
 
     <div class="mt-6 flex justify-center gap-3">
       <button type="button" class="btn-ghost !px-4" (click)="scroll(-1)" aria-label="Photos précédentes">
-        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        <app-icon name="arrow-left" />
       </button>
       <button type="button" class="btn-ghost !px-4" (click)="scroll(1)" aria-label="Photos suivantes">
-        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        <app-icon name="arrow-right" />
       </button>
     </div>
   </div>

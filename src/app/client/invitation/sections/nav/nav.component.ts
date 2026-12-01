@@ -13,7 +13,7 @@ interface NavLink { id: string; label: string; icon: string }
           <li>
             <button type="button" (click)="go(l.id)"
                     class="flex min-w-[4.3rem] flex-col items-center gap-1 rounded-full px-3 py-2 text-gold-dark transition hover:bg-champagne-light sm:min-w-[5.5rem]">
-              <i class="fa-solid {{ l.icon }} text-sm" aria-hidden="true"></i>
+              <app-icon [name]="l.icon" class="text-sm" />
               <span class="font-sans text-[0.58rem] uppercase tracking-[0.12em] text-ink-soft">{{ l.label }}</span>
             </button>
           </li>
@@ -25,10 +25,10 @@ interface NavLink { id: string; label: string; icon: string }
 })
 export class NavComponent {
   readonly links: NavLink[] = [
-    { id: 'celebrations', label: 'Fêtes', icon: 'fa-heart' },
-    { id: 'details', label: 'Détails', icon: 'fa-location-dot' },
-    { id: 'boissons', label: 'Boisson', icon: 'fa-champagne-glasses' },
-    { id: 'rsvp', label: 'Réponse', icon: 'fa-envelope-open-text' },
+    { id: 'celebrations', label: 'Fêtes', icon: 'heart' },
+    { id: 'details', label: 'Détails', icon: 'location-dot' },
+    { id: 'boissons', label: 'Boisson', icon: 'champagne-glasses' },
+    { id: 'rsvp', label: 'Réponse', icon: 'envelope-open-text' },
   ];
 
   go(id: string): void {

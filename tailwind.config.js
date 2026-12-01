@@ -14,7 +14,7 @@ module.exports = {
       },
       fontFamily: {
         serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-        script: ['"Great Vibes"', 'cursive'],
+        script: ['"Great Vibes"', 'Georgia', 'serif'],
         sans: ['Jost', 'system-ui', 'sans-serif'],
       },
     },

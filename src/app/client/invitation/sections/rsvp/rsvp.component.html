@@ -2,7 +2,7 @@
   <div class="section-inner max-w-2xl">
     <div class="text-center" appReveal>
       <span class="mx-auto mb-5 grid h-14 w-14 place-items-center rounded-full border border-gold/40 bg-cream text-gold-dark">
-        <i class="fa-regular fa-envelope-open" aria-hidden="true"></i>
+        <app-icon name="envelope-open" />
       </span>
       <p class="eyebrow">Répondez, s'il vous plaît</p>
       <h2 id="rsvp-title" class="section-title mt-3">Confirmez votre présence</h2>
@@ -28,14 +28,14 @@
           <div>
             <input type="radio" class="choice-input sr-only-input" id="rsvp-yes" name="attending" value="yes" [(ngModel)]="attending" />
             <label for="rsvp-yes" class="choice-card h-full !flex-row !justify-start gap-4 px-5 text-left">
-              <i class="fa-solid fa-heart text-xl text-blush-dark" aria-hidden="true"></i>
+              <app-icon name="heart" class="text-xl text-blush-dark" />
               <span class="text-lg leading-snug">Oui, je serai présent(e)</span>
             </label>
           </div>
           <div>
             <input type="radio" class="choice-input sr-only-input" id="rsvp-no" name="attending" value="no" [(ngModel)]="attending" />
             <label for="rsvp-no" class="choice-card h-full !flex-row !justify-start gap-4 px-5 text-left">
-              <i class="fa-regular fa-face-sad-tear text-xl text-ink-soft" aria-hidden="true"></i>
+              <app-icon name="face-sad-tear" class="text-xl text-ink-soft" />
               <span class="text-lg leading-snug">Désolé(e), je ne pourrai pas être présent(e)</span>
             </label>
           </div>
@@ -50,14 +50,14 @@
           <div class="flex items-center gap-3">
             <button type="button" class="grid h-14 w-14 shrink-0 place-items-center rounded-full border border-gold/40 text-gold-dark transition hover:bg-champagne-light disabled:opacity-40"
                     (click)="changeGuests(-1)" [disabled]="guests <= 1" aria-label="Retirer une personne">
-              <i class="fa-solid fa-minus" aria-hidden="true"></i>
+              <app-icon name="minus" />
             </button>
             <input id="rsvp-guests" name="guests" type="number" inputmode="numeric" min="1" [max]="maxGuests"
                    class="field-input text-center text-2xl tabular-nums" [(ngModel)]="guests"
                    (blur)="changeGuests(0)" />
             <button type="button" class="grid h-14 w-14 shrink-0 place-items-center rounded-full border border-gold/40 text-gold-dark transition hover:bg-champagne-light disabled:opacity-40"
                     (click)="changeGuests(1)" [disabled]="guests >= maxGuests" aria-label="Ajouter une personne">
-              <i class="fa-solid fa-plus" aria-hidden="true"></i>
+              <app-icon name="plus" />
             </button>
           </div>
           <p class="mt-2 font-sans text-xs text-ink-soft">Vous y compris.</p>
@@ -66,7 +66,7 @@
 
       <div class="mt-10 text-center">
         <button type="submit" class="btn-gold" [disabled]="sending || !gateway.isAvailable">
-          <i class="fa-solid fa-feather-pointed" aria-hidden="true"></i>
+          <app-icon name="feather-pointed" />
           Confirmer ma réponse
         </button>
 
@@ -74,7 +74,7 @@
           @switch (outcome) {
             @case ('whatsapp-opened') {
               <p class="mx-auto mt-5 max-w-md rounded-2xl border border-[#2e9e5b]/30 bg-[#eef8f1] px-5 py-4 text-lg text-ink">
-                <i class="fa-brands fa-whatsapp mr-1 text-[#2e9e5b]" aria-hidden="true"></i>
+                <app-icon name="whatsapp" class="mr-1 text-[#2e9e5b]" />
                 WhatsApp s'est ouvert avec votre réponse préremplie.
                 <strong>Appuyez sur « Envoyer » pour nous la transmettre.</strong>
               </p>

@@ -34,9 +34,13 @@ export interface CeremonyInfo {
   mapsUrl: string;
 }
 
+export type DrinkCategory = 'biere' | 'sucre' | 'autre';
+
 export interface DrinkOption {
   id: string;
   label: string;
+  /** Groupe d'affichage : bières, boissons sucrées, autre */
+  category: DrinkCategory;
   /** Couleur du liquide dans l'illustration du verre */
   color: string;
   /** true : l'invité précise lui-même sa boisson */
@@ -108,11 +112,11 @@ export const WEDDING_CONFIG: WeddingConfig = {
   },
 
   // ----- COMPTE À REBOURS ---------------------------------------------------
-  countdownTarget: '', // À COMPLÉTER (optionnel, voir ci-dessus)
+  countdownTarget: '2027-02-11', // Jour du mariage (11 février 2027)
 
   // ----- WHATSAPP (Click to Chat, gratuit) ---------------------------------
   whatsapp: {
-    number: '24385139928', // +243 851 399 28 — ⚠ à vérifier : un numéro RDC compte normalement 9 chiffres après 243
+    number: '243851399928', // +243 851 399 928
   },
 
   rsvp: {
@@ -120,15 +124,26 @@ export const WEDDING_CONFIG: WeddingConfig = {
   },
 
   drinks: [
-    { id: 'coca', label: 'Coca-Cola', color: '#5a1e14' },
-    { id: 'fanta', label: 'Fanta Orange', color: '#f08a24' },
-    { id: 'sprite', label: 'Sprite', color: '#cfe8c4' },
-    { id: 'schweppes', label: 'Schweppes', color: '#efe3b0' },
-    { id: 'eau', label: 'Eau minérale', color: '#cfe6f2' },
-    { id: 'jus-naturel', label: 'Jus naturel', color: '#f6b93b' },
-    { id: 'bissap', label: 'Jus de bissap', color: '#8e1b3a' },
-    { id: 'ananas', label: "Jus d'ananas", color: '#f5d061' },
-    { id: 'autre', label: 'Autre', color: '#e9c9c4', isOther: true },
+    // --- Bières ---
+    { id: 'castel', label: 'Castel', category: 'biere', color: '#e9b949' },
+    { id: 'primus', label: 'Primus', category: 'biere', color: '#e3a92f' },
+    { id: 'turbo', label: 'Turbo King', category: 'biere', color: '#4a2412' },
+    { id: 'beaufort', label: 'Beaufort', category: 'biere', color: '#f0c75e' },
+    { id: 'heineken', label: 'Heineken', category: 'biere', color: '#ebbd45' },
+    { id: 'tiger', label: 'Tiger', category: 'biere', color: '#e6b23c' },
+    { id: 'skol', label: 'Skol', category: 'biere', color: '#efc552' },
+    { id: 'simba', label: 'Simba', category: 'biere', color: '#dda233' },
+    { id: 'doppel', label: 'Doppel Munich', category: 'biere', color: '#5a2c14' },
+    // --- Boissons sucrées ---
+    { id: 'coca', label: 'Coca-Cola', category: 'sucre', color: '#5a1e14' },
+    { id: 'fanta', label: 'Fanta', category: 'sucre', color: '#f08a24' },
+    { id: 'sprite', label: 'Sprite', category: 'sucre', color: '#cfe8c4' },
+    { id: 'vitalo', label: 'Vitalo', category: 'sucre', color: '#e4573d' },
+    { id: 'bavaria', label: 'Bavaria', category: 'sucre', color: '#d9a441' },
+    { id: 'maltina', label: 'Maltina', category: 'sucre', color: '#4f2614' },
+    { id: 'eau', label: 'Eau minérale', category: 'sucre', color: '#cfe6f2' },
+    // --- Autre (texte libre) ---
+    { id: 'autre', label: 'Autre', category: 'autre', color: '#e9c9c4', isOther: true },
   ],
 
   photos: {

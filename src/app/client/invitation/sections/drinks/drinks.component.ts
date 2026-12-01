@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { WEDDING_CONFIG, DrinkOption } from '../../../../config/wedding.config';
+import { WEDDING_CONFIG, DrinkCategory, DrinkOption } from '../../../../config/wedding.config';
 import { WhatsappService } from '../../../../core/services/whatsapp.service';
 import { GuestService } from '../../../../core/services/guest.service';
 import { buildDrinkMessage } from '../../../../core/messages';
@@ -12,6 +12,22 @@ type Status = 'idle' | 'opened' | 'not-configured';
 })
 export class DrinksComponent {
   readonly drinks = WEDDING_CONFIG.drinks;
+
+  /** Boissons regroupées pour l'affichage (l'ordre de la configuration est conservé). */
+  readonly groups: { category: DrinkCategory; title: string; icon: string; items: DrinkOption[] }[] = (
+    [
+      { category: 'biere', title: 'Bières', icon: 'beer-mug-empty' },
+      { category: 'sucre', title: 'Sucrés & sans alcool', icon: 'glass-water' },
+    ] as const
+  )
+    // « Autre » est affiché à la fin du dernier groupe
+    .map((g, i, all) => ({
+      ...g,
+      items: this.drinks.filter(
+        (d) => d.category === g.category || (i === all.length - 1 && d.category === 'autre'),
+      ),
+    }))
+    .filter((g) => g.items.length);
   readonly whatsapp = inject(WhatsappService);
   readonly guest = inject(GuestService);
 

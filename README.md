@@ -28,6 +28,19 @@ Pour enregistrer les réponses dans une API plus tard, créez une classe qui imp
 `RsvpGateway` (`src/app/core/rsvp/rsvp.model.ts`) et remplacez
 `WhatsappRsvpGateway` dans `src/app/app.module.ts`. Le formulaire n'a pas à changer.
 
+## Performances (connexions lentes / 2G)
+
+- Icônes en SVG intégrées (plus de Font Awesome par CDN) et polices hébergées dans `public/fonts`.
+- Photos en WebP 480/800 px (`photo-XX-480.webp`, `photo-XX-800.webp`) générées à partir de
+  `photo-XX.jpg` ; la version 480 px est forcée en 2G ou en mode économie de données.
+  Si vous changez une photo, régénérez ces deux fichiers WebP.
+- L'outil PDF n'est chargé qu'au clic sur « Télécharger mon invitation ».
+- Service worker : après la première visite, l'invitation s'ouvre instantanément, même hors ligne.
+
+**À l'hébergement :** servez le site en HTTPS (obligatoire pour le service worker) avec la
+compression gzip ou brotli activée (c'est le cas par défaut sur Netlify, Vercel, Firebase
+Hosting, Cloudflare Pages). Sans compression, le chargement est deux fois plus long.
+
 ## Commandes
 
 ```bash

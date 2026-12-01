@@ -12,9 +12,8 @@
   <div class="section-inner text-center">
     <figure class="relative mx-auto w-[min(56vw,220px)]" appReveal>
       <app-floral variant="wreath" class="absolute -inset-[18%]" />
-      <img [src]="c.photos.closing.src" [alt]="c.photos.closing.alt" width="854" height="1280"
-           class="relative aspect-square w-full rounded-full object-cover object-top grayscale-[20%]"
-           loading="lazy" decoding="async" />
+      <app-photo [photo]="c.photos.closing" sizes="220px"
+                 imgClass="relative aspect-square w-full rounded-full bg-champagne object-cover object-top grayscale-[20%]" />
     </figure>
 
     <h2 id="closing-title" class="sr-only">Mot de la fin</h2>

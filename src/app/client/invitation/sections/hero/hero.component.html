@@ -6,11 +6,11 @@
     <p class="eyebrow" appReveal>Ensemble, avec une immense joie</p>
 
     <h2 class="mt-6" appReveal [revealDelay]="100">
-      <span class="script block text-gilded leading-[1.05]" style="font-size: clamp(3.6rem, 17vw, 6.5rem)">
+      <span class="script block text-gilded leading-[1.25]" style="font-size: clamp(3.4rem, 16vw, 6.5rem)">
         {{ c.bride.firstName }}
       </span>
       <span class="script block text-blush-dark" style="font-size: clamp(2.2rem, 9vw, 3.5rem)" aria-label="et">&amp;</span>
-      <span class="script block text-gilded leading-[1.05]" style="font-size: clamp(3.6rem, 17vw, 6.5rem)">
+      <span class="script block text-gilded leading-[1.25]" style="font-size: clamp(3.4rem, 16vw, 6.5rem)">
         {{ c.groom.firstName }}
       </span>
     </h2>
@@ -20,8 +20,7 @@
     </p>
 
     <figure class="arch-frame mx-auto mt-10 w-[min(78vw,340px)]" appReveal [revealDelay]="150">
-      <img [src]="c.photos.hero.src" [alt]="c.photos.hero.alt" width="854" height="1280"
-           class="aspect-[3/4] w-full object-cover" fetchpriority="high" decoding="async" />
+      <app-photo [photo]="c.photos.hero" sizes="340px" [priority]="true" imgClass="aspect-[3/4] w-full bg-champagne object-cover" />
     </figure>
 
     <p class="lead mx-auto mt-10 max-w-md" appReveal>
@@ -36,7 +35,7 @@
     <button type="button" class="mt-12 inline-flex flex-col items-center gap-2 font-sans text-[0.65rem] uppercase tracking-[0.3em] text-gold-dark"
             (click)="scrollTo('celebrations')">
       Découvrir
-      <i class="fa-solid fa-chevron-down animate-float-soft text-sm" aria-hidden="true"></i>
+      <app-icon name="chevron-down" class="animate-float-soft text-sm" />
     </button>
   </div>
 </header>

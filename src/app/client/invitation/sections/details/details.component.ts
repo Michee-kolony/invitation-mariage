@@ -15,8 +15,8 @@ interface DetailCard {
 })
 export class DetailsComponent {
   readonly cards: DetailCard[] = [
-    { title: 'Le mariage civil', icon: 'fa-landmark', view: toCeremonyView(WEDDING_CONFIG.civil) },
-    { title: 'La bénédiction nuptiale', icon: 'fa-church', view: toCeremonyView(WEDDING_CONFIG.blessing) },
+    { title: 'Le mariage civil', icon: 'landmark', view: toCeremonyView(WEDDING_CONFIG.civil) },
+    { title: 'La bénédiction nuptiale', icon: 'church', view: toCeremonyView(WEDDING_CONFIG.blessing) },
   ];
 
   readonly pending = 'Bientôt communiqué';

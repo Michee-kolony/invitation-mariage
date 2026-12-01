@@ -11,7 +11,7 @@
   <div class="section-inner text-center">
     <div appReveal>
       <span class="mx-auto mb-5 grid h-14 w-14 place-items-center rounded-full border border-gold/40 bg-cream text-gold-dark">
-        <i class="fa-solid fa-dove" aria-hidden="true"></i>
+        <app-icon name="dove" />
       </span>
       <p class="eyebrow">Deuxième célébration</p>
       <h2 id="blessing-title" class="section-title mt-3">La bénédiction nuptiale</h2>
@@ -20,13 +20,12 @@
 
     <figure class="relative mx-auto mt-12 w-[min(62vw,250px)]" appReveal>
       <app-floral variant="wreath" class="absolute -inset-[18%] -z-0" />
-      <img [src]="c.photos.blessing.src" [alt]="c.photos.blessing.alt" width="854" height="1280"
-           class="relative aspect-square w-full rounded-full object-cover shadow-[0_24px_50px_-24px_rgba(74,59,50,0.6)]"
-           loading="lazy" decoding="async" />
+      <app-photo [photo]="c.photos.blessing" sizes="250px"
+                 imgClass="relative aspect-square w-full rounded-full bg-champagne object-cover shadow-[0_24px_50px_-24px_rgba(74,59,50,0.6)]" />
     </figure>
 
     <blockquote class="mx-auto mt-16 max-w-xl" appReveal>
-      <i class="fa-solid fa-quote-left text-2xl text-gold/50" aria-hidden="true"></i>
+      <app-icon name="quote-left" class="text-2xl text-gold/50" />
       <p class="mt-4 text-[clamp(1.3rem,5vw,1.65rem)] italic leading-relaxed text-ink">
         C'est avec une immense joie que nous vous invitons à partager ce moment de grâce et de bénédiction,
         alors que nous confions notre union à Dieu et célébrons ensemble le début de notre vie à deux.
@@ -40,7 +39,7 @@
 
     <p class="mt-10 font-sans text-sm uppercase tracking-[0.2em] text-gold-dark" appReveal>
       @if (info.summary) {
-        <i class="fa-regular fa-calendar mr-2" aria-hidden="true"></i>{{ info.summary }}
+        <app-icon name="calendar" class="mr-2" />{{ info.summary }}
       } @else {
         <span class="font-serif text-lg normal-case italic tracking-normal text-ink-soft">Date et lieu bientôt communiqués</span>
       }

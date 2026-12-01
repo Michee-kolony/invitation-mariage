@@ -1,4 +1,5 @@
-import { NgModule } from '@angular/core';
+import { NgModule, isDevMode } from '@angular/core';
+import { ServiceWorkerModule } from '@angular/service-worker';
 import { BrowserModule } from '@angular/platform-browser';
 import { FormsModule } from '@angular/forms';
 
@@ -21,6 +22,8 @@ import { NavComponent } from './client/invitation/sections/nav/nav.component';
 
 import { FloralComponent } from './shared/floral/floral.component';
 import { RevealDirective } from './shared/reveal/reveal.directive';
+import { IconComponent } from './shared/icon/icon.component';
+import { PhotoComponent } from './shared/photo/photo.component';
 
 import { RSVP_GATEWAY } from './core/rsvp/rsvp.model';
 import { WhatsappRsvpGateway } from './core/rsvp/whatsapp-rsvp.gateway';
@@ -43,8 +46,19 @@ import { WhatsappRsvpGateway } from './core/rsvp/whatsapp-rsvp.gateway';
     NavComponent,
     FloralComponent,
     RevealDirective,
+    IconComponent,
+    PhotoComponent,
   ],
-  imports: [BrowserModule, AppRoutingModule, FormsModule],
+  imports: [
+    BrowserModule,
+    AppRoutingModule,
+    FormsModule,
+    // Cache hors ligne : visites suivantes instantanées, même en 2G ou sans réseau
+    ServiceWorkerModule.register('ngsw-worker.js', {
+      enabled: !isDevMode(),
+      registrationStrategy: 'registerWhenStable:30000',
+    }),
+  ],
   providers: [
     // Canal d'envoi des confirmations de présence.
     // Pour brancher une API plus tard : remplacer WhatsappRsvpGateway par votre HttpRsvpGateway.

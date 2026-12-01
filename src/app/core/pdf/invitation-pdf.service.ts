@@ -16,7 +16,7 @@ const C = {
 };
 
 const SERIF = '"Cormorant Garamond", Georgia, serif';
-const SCRIPT = '"Great Vibes", cursive';
+const SCRIPT = '"Great Vibes", Georgia, serif';
 const SANS = 'Jost, system-ui, sans-serif';
 
 /**

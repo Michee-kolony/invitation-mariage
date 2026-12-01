@@ -1,0 +1,22 @@
+{
+  "$schema": "./node_modules/@angular/service-worker/config/schema.json",
+  "index": "/index.html",
+  "assetGroups": [
+    {
+      "name": "app",
+      "installMode": "prefetch",
+      "updateMode": "prefetch",
+      "resources": {
+        "files": ["/favicon.ico", "/index.html", "/*.css", "/main-*.js", "/polyfills-*.js", "/chunk-*.js", "/fonts/*.woff2"]
+      }
+    },
+    {
+      "name": "a-la-demande",
+      "installMode": "lazy",
+      "updateMode": "lazy",
+      "resources": {
+        "files": ["/*.js", "/images/couple/*.webp", "/images/couple/*.jpg"]
+      }
+    }
+  ]
+}

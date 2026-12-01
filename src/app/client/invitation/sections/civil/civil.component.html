@@ -3,7 +3,7 @@
     <!-- En-tête -->
     <div class="text-center" appReveal>
       <span class="mx-auto mb-5 grid h-14 w-14 place-items-center rounded-full border border-gold/40 bg-cream text-gold-dark">
-        <i class="fa-solid fa-landmark" aria-hidden="true"></i>
+        <app-icon name="landmark" />
       </span>
       <p class="eyebrow">Première célébration</p>
       <h2 id="civil-title" class="section-title mt-3">Le mariage civil</h2>
@@ -13,8 +13,7 @@
     <!-- Texte + photo -->
     <div class="mt-12 grid items-center gap-10 md:grid-cols-[1fr_1.15fr]">
       <figure class="arch-frame mx-auto w-[min(70vw,300px)]" appReveal>
-        <img [src]="c.photos.civil.src" [alt]="c.photos.civil.alt" width="854" height="1280"
-             class="aspect-[3/4] w-full object-cover" loading="lazy" decoding="async" />
+        <app-photo [photo]="c.photos.civil" sizes="300px" imgClass="aspect-[3/4] w-full bg-champagne object-cover" />
       </figure>
 
       <div class="text-center md:text-left" appReveal [revealDelay]="120">
@@ -28,7 +27,7 @@
         </p>
         <p class="mt-6 font-sans text-sm uppercase tracking-[0.2em] text-gold-dark">
           @if (info.summary) {
-            <i class="fa-regular fa-calendar mr-2" aria-hidden="true"></i>{{ info.summary }}
+            <app-icon name="calendar" class="mr-2" />{{ info.summary }}
           } @else {
             <span class="normal-case tracking-normal font-serif text-lg italic text-ink-soft">Date et lieu bientôt communiqués</span>
           }
@@ -53,7 +52,7 @@
       <!-- Couleurs autorisées -->
       <div class="relative mt-8">
         <p class="font-sans text-xs uppercase tracking-[0.22em] text-[#2e7d4f]">
-          <i class="fa-solid fa-circle-check mr-1" aria-hidden="true"></i> Couleurs bienvenues
+          <app-icon name="circle-check" class="mr-1" /> Couleurs bienvenues
         </p>
         <ul class="mx-auto mt-5 grid max-w-md grid-cols-4 gap-x-3 gap-y-4 sm:grid-cols-6 sm:gap-4" aria-label="Exemples de couleurs autorisées">
           @for (s of allowed; track s.name) {
@@ -70,7 +69,7 @@
       <!-- Couleurs interdites -->
       <div class="relative mx-auto mt-10 max-w-md rounded-3xl border border-[#a0463c]/30 bg-[#fbeeec] px-5 py-7">
         <p class="font-sans text-xs uppercase tracking-[0.22em] text-[#a0463c]">
-          <i class="fa-solid fa-ban mr-1" aria-hidden="true"></i> Strictement interdit
+          <app-icon name="ban" class="mr-1" /> Strictement interdit
         </p>
         <ul class="mt-5 flex justify-center gap-10" aria-label="Couleurs interdites">
           @for (s of forbidden; track s.name) {
