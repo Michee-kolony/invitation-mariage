@@ -3,7 +3,7 @@ import { IconDefinition } from '@fortawesome/fontawesome-common-types';
 import {
   faArrowLeft, faArrowRight, faBan, faBeerMugEmpty, faChampagneGlasses, faChevronDown, faChurch,
   faCircleCheck, faDove, faEnvelopeOpenText, faFeatherPointed, faFileArrowDown, faGlassWater, faHeart,
-  faLandmark, faLocationDot, faMapLocationDot, faMinus, faPlus, faQuoteLeft, faSpinner,
+  faLandmark, faLocationDot, faMapLocationDot, faMinus, faPhone, faPlus, faQuoteLeft, faSpinner,
 } from '@fortawesome/free-solid-svg-icons';
 import { faCalendar, faClock, faEnvelopeOpen, faFaceSadTear } from '@fortawesome/free-regular-svg-icons';
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
@@ -36,6 +36,7 @@ const ICONS: Record<string, IconDefinition> = {
   'location-dot': faLocationDot,
   'map-location-dot': faMapLocationDot,
   minus: faMinus,
+  phone: faPhone,
   plus: faPlus,
   'quote-left': faQuoteLeft,
   spinner: faSpinner,

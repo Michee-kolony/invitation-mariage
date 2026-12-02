@@ -134,7 +134,7 @@ export class InvitationPdfService {
     this.ceremony(ctx, 'La bénédiction nuptiale', toCeremonyView(c.blessing), W / 2 + 250, top);
 
     // Dress code
-    const dcY = 1464;
+    const dcY = 1430;
     ctx.fillStyle = 'rgba(255,253,249,0.75)';
     ctx.strokeStyle = 'rgba(184,149,90,0.45)';
     ctx.lineWidth = 1.5;
@@ -147,9 +147,13 @@ export class InvitationPdfService {
     this.text(ctx, 'MULTICOLORE', W / 2, dcY + 80, `600 38px ${SERIF}`, rainbow, 6);
     this.text(ctx, 'Blanc et beige strictement interdits', W / 2, dcY + 107, `italic 400 24px ${SERIF}`, '#8c2f26');
 
+    // Restriction : enfants
+    this.text(ctx, 'Les enfants de moins de 14 ans ne sont pas admis', W / 2, dcY + 150, `italic 400 26px ${SERIF}`, '#8c2f26');
+    this.text(ctx, 'Perdus ? Appelez le +243 827 813 511', W / 2, dcY + 180, `500 20px ${SANS}`, C.goldDark, 2);
+
     // Signature
-    this.text(ctx, `« ${c.tagline} »`, W / 2, 1632, `italic 400 28px ${SERIF}`, C.inkSoft);
-    this.text(ctx, 'Avec amour, Sffen & Gally', W / 2, 1672, `400 40px ${SCRIPT}`, C.goldDark);
+    this.text(ctx, `« ${c.tagline} »`, W / 2, 1645, `italic 400 26px ${SERIF}`, C.inkSoft);
+    this.text(ctx, 'Avec amour, Sffen & Gally', W / 2, 1678, `400 36px ${SCRIPT}`, C.goldDark);
 
     return canvas;
   }
